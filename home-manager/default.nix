@@ -31,6 +31,7 @@ let
 in
 {
   imports = [
+    ./atuin.nix
     ./btop.nix
     ./llm/codex.nix
     ./dev.nix
