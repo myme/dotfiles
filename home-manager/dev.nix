@@ -86,7 +86,7 @@ in
           description = "Enable the Claude Code CLI tool";
         };
       };
-      codex = lib.mkOption {
+      codex.enable = lib.mkOption {
         type = lib.types.bool;
         default = true;
         description = "Enable the Codex CLI tool";
@@ -224,7 +224,7 @@ in
       # LLM
       (lib.mkIf cfg.llm.enable [
         (lib.mkIf cfg.llm.claude.enable claude)
-        (lib.mkIf cfg.llm.codex codex)
+        (lib.mkIf cfg.llm.codex.enable codex)
         (lib.mkIf cfg.llm.copilot pkgs.github-copilot-cli)
         (lib.mkIf cfg.llm.ollama.enable cfg.llm.ollama.package)
         (lib.mkIf cfg.llm.opencode.enable pkgs.opencode)
@@ -307,7 +307,11 @@ in
     # keeps some cores out of the slice's reach entirely.
     systemd.user.slices.llm =
       lib.mkIf
-        (cfg.llm.enable && (cfg.llm.claude.enable || cfg.llm.codex) && pkgs.stdenv.hostPlatform.isLinux)
+        (
+          cfg.llm.enable
+          && (cfg.llm.claude.enable || cfg.llm.codex.enable)
+          && pkgs.stdenv.hostPlatform.isLinux
+        )
         {
           Unit.Description = "LLM agents";
           Slice = {

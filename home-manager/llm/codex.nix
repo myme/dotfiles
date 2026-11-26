@@ -10,9 +10,9 @@
 # The config lives under machines/<host>/ because most of what codex persists is
 # machine-local: trusted project paths, and which repos are checked out where.
 #
-# This assumes the worktree for this machine sits at
-# ~/code/myme/dotfiles/<host>; anywhere else the link dangles and codex falls
-# back to its defaults. The worktree directories are lowercase while
+# The default worktree location is ~/code/myme/dotfiles/<host>. Set
+# myme.dev.llm.codex.checkout when the worktree is elsewhere.
+# The worktree directories are lowercase while
 # `networking.hostName` need not be (Tuple -> .../dotfiles/tuple), so only the
 # checkout path is lowercased -- machines/<host>/ keeps the hostname's own case.
 {
@@ -25,11 +25,16 @@
 let
   cfg = config.myme.dev;
   host = osConfig.networking.hostName;
-  checkout = "${config.home.homeDirectory}/code/myme/dotfiles/${lib.toLower host}";
 in
 {
-  config = lib.mkIf (cfg.llm.enable && cfg.llm.codex) {
+  options.myme.dev.llm.codex.checkout = lib.mkOption {
+    type = lib.types.str;
+    default = "${config.home.homeDirectory}/code/myme/dotfiles/${lib.toLower host}";
+    description = "Absolute path to the dotfiles checkout containing the Codex config.";
+  };
+
+  config = lib.mkIf (cfg.llm.enable && cfg.llm.codex.enable) {
     home.file.".codex/config.toml".source =
-      config.lib.file.mkOutOfStoreSymlink "${checkout}/machines/${host}/codex-config.toml";
+      config.lib.file.mkOutOfStoreSymlink "${cfg.llm.codex.checkout}/machines/${host}/codex-config.toml";
   };
 }
