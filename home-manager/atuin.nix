@@ -32,6 +32,9 @@ in
             sync_address = lib.mkDefault "https://nuckie.myme.no/atuin";
             sync_frequency = lib.mkDefault "5m";
             search_mode = lib.mkDefault "prefix";
+            threads = lib.mkIf (lib.versionAtLeast config.programs.atuin.package.version "18.24.0") {
+              capture = lib.mkDefault true;
+            };
           };
         };
       }
