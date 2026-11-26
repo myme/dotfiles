@@ -5,16 +5,29 @@
   ...
 }:
 
+let
+  cfg = config.myme.atuin;
+in
 {
-  options.myme.atuin.enable = lib.mkEnableOption "Atuin shell history synced with nuckie";
+  options.myme.atuin = {
+    enable = lib.mkEnableOption "Atuin shell history synced with nuckie";
+    configFile = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = ''
+        Absolute path to a writable Atuin config.toml. When set, Atuin reads
+        and writes this file in place of the TOML generated from programs.atuin.settings.
+      '';
+    };
+  };
 
-  config = lib.mkIf config.myme.atuin.enable (
+  config = lib.mkIf cfg.enable (
     lib.mkMerge [
       {
         programs.atuin = {
           enable = true;
           daemon.enable = lib.mkDefault (config.systemd.user.enable || config.launchd.enable);
-          settings = {
+          settings = lib.mkIf (cfg.configFile == null) {
             auto_sync = lib.mkDefault true;
             sync_address = lib.mkDefault "https://nuckie.myme.no/atuin";
             sync_frequency = lib.mkDefault "5m";
@@ -22,6 +35,11 @@
           };
         };
       }
+      (lib.mkIf (cfg.configFile != null) {
+        xdg.configFile."atuin/config.toml".source = lib.mkForce (
+          config.lib.file.mkOutOfStoreSymlink cfg.configFile
+        );
+      })
       (
         if options.programs.fzf ? historyWidget then
           {
