@@ -1,0 +1,16 @@
+Apply the Bash hook change from https://github.com/direnv/direnv/pull/1665.
+
+diff --git a/internal/cmd/shell_bash.go b/internal/cmd/shell_bash.go
+--- a/internal/cmd/shell_bash.go
++++ b/internal/cmd/shell_bash.go
+@@ -14,9 +14,9 @@ const bashHook = `
+ _direnv_hook() {
+   local previous_exit_status=$?;
+   local previous_sigint_trap="$(trap -p SIGINT)";
++  trap ':' SIGINT;
+   vars="$({{.BashSelfPath}} export bash)";
+-  trap -- '' SIGINT;
+   eval "$vars";
+   eval "${previous_sigint_trap:-trap - SIGINT}";
+   return $previous_exit_status;
+ };

@@ -35,6 +35,7 @@ in
     ./btop.nix
     ./llm/codex.nix
     ./dev.nix
+    ./direnv.nix
     ./emacs
     ./fonts.nix
     ./ghostty.nix
@@ -119,12 +120,6 @@ in
           # Docker
           complete -F _complete_alias dc
         '';
-      };
-      direnv = {
-        enable = lib.mkDefault defaultPrograms;
-        enableNushellIntegration = true;
-        nix-direnv.enable = true;
-        stdlib = builtins.readFile ./direnvrc;
       };
       fish.enable = lib.mkDefault defaultPrograms;
       fzf = {
