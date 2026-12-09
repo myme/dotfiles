@@ -1,22 +1,22 @@
 {
-  "version": "0.172.0",
-  "tag": "rust-v0.172.0",
+  "version": "0.175.0",
+  "tag": "rust-v0.175.0",
   "platforms": {
     "x86_64-linux": {
       "asset": "codex-package-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "63e3b00065ed7f62166d0522e17f663cb866a31d80d03e63365482ed34a1d991"
+      "checksum": "b9ee41b79c26c8317001828fc6dd4ea30b38c8b191ec53ae8d56bf3148672281"
     },
     "aarch64-linux": {
       "asset": "codex-package-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "faf17b8071927f33346a805dc8cb45de4e08c0d75cf0e5e68cecddca28b8861e"
+      "checksum": "6eae104bf6fe9db0ab2549bd24153433e3cd85072a8f9a608de4071d49992c98"
     },
     "x86_64-darwin": {
       "asset": "codex-package-x86_64-apple-darwin.tar.gz",
-      "checksum": "b5e94828f45171f13d81de2b96cae05c0b7e6a7f2f7d3c9d4e748be3d3906c02"
+      "checksum": "a90885a085ac952293f87ce98e521948bf9cdb2482e003a76bc64a862e67932c"
     },
     "aarch64-darwin": {
       "asset": "codex-package-aarch64-apple-darwin.tar.gz",
-      "checksum": "0970016d48209a09c4039139629ed79b4a31c5e3d864e792c043419d98fa6466"
+      "checksum": "b945d88aa513c6eaa7bb8cacf8e81622e87653e72b205babacd8962362000915"
     }
   }
 }
