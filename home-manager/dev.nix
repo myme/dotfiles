@@ -79,6 +79,7 @@ in
     # LLM support (Claude, Codex, Copilot, ...)
     llm = {
       enable = lib.mkEnableOption "Enable LLM editor integrations";
+      agy.enable = lib.mkEnableOption "the Google Antigravity CLI (agy)";
       claude = {
         enable = lib.mkOption {
           type = lib.types.bool;
@@ -110,7 +111,7 @@ in
           '';
         };
       };
-      opencode.enable = lib.mkEnableOption "Enable opencode";
+      opencode.enable = lib.mkEnableOption "the OpenCode CLI";
       allowedCPUs = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;
@@ -223,6 +224,7 @@ in
 
       # LLM
       (lib.mkIf cfg.llm.enable [
+        (lib.mkIf cfg.llm.agy.enable pkgs.antigravity-cli)
         (lib.mkIf cfg.llm.claude.enable claude)
         (lib.mkIf cfg.llm.codex.enable codex)
         (lib.mkIf cfg.llm.copilot pkgs.github-copilot-cli)
