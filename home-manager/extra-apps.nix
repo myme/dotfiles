@@ -40,6 +40,7 @@
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      "inode/directory" = [ "org.gnome.Nautilus.desktop" ];
       "text/markdown" = [ "emacsclient.desktop" ];
       "text/plain" = [ "emacsclient.desktop" ];
       "text/html" = [ "firefox.desktop" ];
