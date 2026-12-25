@@ -320,7 +320,7 @@ centering, padding and insertion itself."
 ;; LLM integration
 (after! gptel
   (setopt
-   gptel-model 'claude-sonnet-4-20250514
+   gptel-model 'claude-opus-5-5
    gptel-backend (gptel-make-anthropic
                      "Claude"
                    :stream t
