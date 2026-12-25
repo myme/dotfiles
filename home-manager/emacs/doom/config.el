@@ -50,6 +50,22 @@
     ("^\\*Compil\\(?:ation\\|e-Log\\)" :size 0.3 :ttl nil)
     ("^\\*Man " :side right :size 0.4 :vslot -6 :ttl 0 :quit t :select t)))
 
+;; Workaround (2026-11-27): Doom enables envrc-global-mode from
+;; doom-first-file-hook, and startup can fail with "Selecting deleted buffer"
+;; when a buffer is killed while the globalized mode walks the buffer list.
+;; Not checkable at eval time; drop once startup no longer hits it.
+(with-eval-after-load 'envrc
+  (defun myme/envrc-retry-global-enable (enable &rest args)
+    "Retry envrc setup once if a buffer disappears during startup."
+    ;; The globalized minor mode visits a snapshot of the buffer list.
+    (condition-case err
+        (apply enable args)
+      (error
+       (if (and envrc-global-mode (equal err '(error "Selecting deleted buffer")))
+           (funcall enable 1)
+         (signal (car err) (cdr err))))))
+  (advice-add #'envrc-global-mode :around #'myme/envrc-retry-global-enable))
+
 ;; Transparency
 (set-frame-parameter nil 'alpha-background @backgroundOpacity@)
 (add-to-list 'default-frame-alist '(alpha-background . @backgroundOpacity@))
