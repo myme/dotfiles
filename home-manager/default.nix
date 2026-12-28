@@ -33,6 +33,7 @@ in
   imports = [
     ./atuin.nix
     ./btop.nix
+    ./llm/claude.nix
     ./llm/codex.nix
     ./dev.nix
     ./direnv.nix

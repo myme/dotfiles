@@ -291,11 +291,6 @@ in
           :set prompt "λ: "
         '';
       })
-      (lib.mkIf (cfg.llm.enable && cfg.llm.claude.enable) {
-        ".claude/settings.json".text = builtins.toJSON {
-          includeCoAuthoredBy = false;
-        };
-      })
     ];
 
     # Shared budget for all agent sessions (see `llmScope` above). Above
